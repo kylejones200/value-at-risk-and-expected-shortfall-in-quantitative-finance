@@ -1,13 +1,50 @@
 # Value at Risk and Expected Shortfall in Quantitative Finance
 
-**Published:** 2025-06-18
-**Medium:** [https://medium.com/@kyle-t-jones/value-at-risk-and-expected-shortfall-in-quantitative-finance-76fab1b35b35](https://medium.com/@kyle-t-jones/value-at-risk-and-expected-shortfall-in-quantitative-finance-76fab1b35b35)
+This project demonstrates Value at Risk (VaR) and Expected Shortfall (ES) calculations for risk management.
 
-## About
+## Article
 
-Place the code for this article in this repository.
-The original article export is saved as `article.md`.
+Medium article: [Value at Risk (VaR) and Expected Shortfall in Quantitative Finance](https://medium.com/@kylejones_47003/value-at-risk-var-and-expected-shortfall-in-quantitative-finance-76fab1b35b35)
 
-## Files
+## Project Structure
 
-Add your `.ipynb`, `.py`, `.yaml`, `.js`, `.ts`, or other project files here.
+```
+.
+├── README.md           # This file
+├── main.py            # Main entry point
+├── config.yaml        # Configuration file
+├── requirements.txt   # Python dependencies
+├── src/               # Core functions
+│   ├── core.py        # VaR and ES functions
+│   └── plotting.py    # Tufte-style plotting utilities
+├── tests/             # Unit tests
+├── data/              # Data files
+└── images/            # Generated plots and figures
+```
+
+## Configuration
+
+Edit `config.yaml` to customize:
+- Data source or synthetic generation
+- VaR methods (parametric, historical, monte_carlo)
+- Confidence levels
+- Output settings
+
+## Risk Metrics
+
+### Value at Risk (VaR)
+- **Parametric**: Assumes normal distribution
+- **Historical**: Uses actual historical returns
+- **Monte Carlo**: Simulates from return distribution
+
+### Expected Shortfall (ES)
+- Also known as Conditional VaR (CVaR)
+- Average loss beyond VaR threshold
+- More conservative than VaR
+
+## Caveats
+
+- By default, generates synthetic returns for demonstration.
+- Parametric VaR assumes normal distribution; may underestimate tail risk.
+- Historical VaR requires sufficient historical data.
+- Monte Carlo VaR depends on distribution assumptions.
