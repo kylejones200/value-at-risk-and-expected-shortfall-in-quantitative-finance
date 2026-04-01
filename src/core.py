@@ -43,7 +43,7 @@ def calculate_expected_shortfall(returns: pd.Series, confidence_level: float = 0
     return es
 
 def plot_var_comparison(var_results: Dict, output_path: Path):
- """Plot comparison of different VaR methods """
+    """Plot comparison of different VaR methods """
     fig, ax = plt.subplots(figsize=(10, 6))
     
     methods = list(var_results.keys())
