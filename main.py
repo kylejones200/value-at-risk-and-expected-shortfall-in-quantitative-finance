@@ -43,7 +43,7 @@ def main():
         logging.info(f"Loading data from {args.data_path}...")
         returns = pd.read_csv(args.data_path)['returns']
     elif config['data']['generate_synthetic']:
-                np.random.seed(config['data']['seed'])
+        np.random.seed(config['data']['seed'])
         returns = pd.Series(np.random.normal(0.001, 0.02, config['data']['n_periods']))
     else:
         raise ValueError("No data source specified")
