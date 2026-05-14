@@ -27,9 +27,9 @@ If daily VaR at 99% is \$2 million, that means on 99 out of 100 days, losses wil
 
 There are three ways to compute VaR:
 
-- **Parametric**: assume returns are normal.
-- **Historical**: use empirical distribution of past returns.
-- **Monte Carlo**: simulate future returns under a model.
+- Parametric: assume returns are normal.
+- Historical: use empirical distribution of past returns.
+- Monte Carlo: simulate future returns under a model.
 
 Each method trades off realism and simplicity.
 

@@ -33,9 +33,9 @@ Edit `config.yaml` to customize:
 ## Risk Metrics
 
 ### Value at Risk (VaR)
-- **Parametric**: Assumes normal distribution
-- **Historical**: Uses actual historical returns
-- **Monte Carlo**: Simulates from return distribution
+- Parametric: Assumes normal distribution
+- Historical: Uses actual historical returns
+- Monte Carlo: Simulates from return distribution
 
 ### Expected Shortfall (ES)
 - Also known as Conditional VaR (CVaR)
