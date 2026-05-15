@@ -3,7 +3,6 @@
 import numpy as np
 import pandas as pd
 from pathlib import Path
-from typing import Dict
 from scipy.stats import norm
 import matplotlib.pyplot as plt
 import logging
@@ -12,7 +11,7 @@ import logging
 logging.basicConfig(level=logging.INFO, format='%(message)s')
 
 def calculate_var_parametric(returns: pd.Series, confidence_level: float = 0.95,
-                            time_horizon_days: int = 1) -> Dict:
+                            time_horizon_days: int = 1) -> dict:
     """Calculate Value at Risk using parametric method (assumes normal distribution)."""
     mean_return = returns.mean()
     std_return = returns.std()
@@ -20,13 +19,13 @@ def calculate_var_parametric(returns: pd.Series, confidence_level: float = 0.95,
     var_pct = mean_return - z_score * std_return * np.sqrt(time_horizon_days)
     return {'var_pct': var_pct, 'confidence_level': confidence_level, 'method': 'parametric'}
 
-def calculate_var_historical(returns: pd.Series, confidence_level: float = 0.95) -> Dict:
+def calculate_var_historical(returns: pd.Series, confidence_level: float = 0.95) -> dict:
     """Calculate Value at Risk using historical simulation."""
     var_pct = np.percentile(returns, (1 - confidence_level) * 100)
     return {'var_pct': var_pct, 'confidence_level': confidence_level, 'method': 'historical'}
 
 def calculate_var_monte_carlo(returns: pd.Series, confidence_level: float = 0.95,
-                             n_simulations: int = 10000, seed: int = 42) -> Dict:
+                             n_simulations: int = 10000, seed: int = 42) -> dict:
     """Calculate Value at Risk using Monte Carlo simulation."""
     np.random.seed(seed)
     mean_return = returns.mean()
@@ -42,7 +41,7 @@ def calculate_expected_shortfall(returns: pd.Series, confidence_level: float = 0
     es = tail_losses.mean() if len(tail_losses) > 0 else 0
     return es
 
-def plot_var_comparison(var_results: Dict, output_path: Path, plot: bool = False):
+def plot_var_comparison(var_results: dict, output_path: Path, plot: bool = False):
     """Plot comparison of different VaR methods """
     if plot:
         fig, ax = plt.subplots(figsize=(10, 6))
