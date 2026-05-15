@@ -54,26 +54,26 @@ def main():
                 var_results['parametric'] = calculate_var_parametric(
             returns, config['var']['confidence_level'], config['var']['time_horizon_days']
         )
-        logging.info(f"Parametric VaR: {var_results['parametric']['var_pct']:.4f}%")
+    logging.info(f"Parametric VaR: {var_results['parametric']['var_pct']:.4f}%")
     
     if 'historical' in config['var']['methods']:
                 var_results['historical'] = calculate_var_historical(returns, config['var']['confidence_level'])
-        logging.info(f"Historical VaR: {var_results['historical']['var_pct']:.4f}%")
+    logging.info(f"Historical VaR: {var_results['historical']['var_pct']:.4f}%")
     
     if 'monte_carlo' in config['var']['methods']:
                 var_results['monte_carlo'] = calculate_var_monte_carlo(
             returns, config['var']['confidence_level'],
             config['var']['monte_carlo']['n_simulations'], config['data']['seed']
         )
-        logging.info(f"Monte Carlo VaR: {var_results['monte_carlo']['var_pct']:.4f}%")
+logging.info(f"Monte Carlo VaR: {var_results['monte_carlo']['var_pct']:.4f}%")
     
-        es = calculate_expected_shortfall(returns, config['expected_shortfall']['confidence_level'])
-    logging.info(f"Expected Shortfall: {es:.4f}%")
+es = calculate_expected_shortfall(returns, config['expected_shortfall']['confidence_level'])
+logging.info(f"Expected Shortfall: {es:.4f}%")
     
-    if len(var_results) > 1:
+if len(var_results) > 1:
         plot_var_comparison(var_results, output_dir / 'var_comparison.png')
     
-    logging.info(f"\nAnalysis complete. Figures saved to {output_dir}")
+logging.info(f"\nAnalysis complete. Figures saved to {output_dir}")
 
 if __name__ == "__main__":
     main()
