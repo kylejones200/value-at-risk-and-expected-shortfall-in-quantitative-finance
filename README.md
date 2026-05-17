@@ -48,3 +48,11 @@ Edit `config.yaml` to customize:
 - Parametric VaR assumes normal distribution; may underestimate tail risk.
 - Historical VaR requires sufficient historical data.
 - Monte Carlo VaR depends on distribution assumptions.
+
+## Disclaimer
+
+Educational/demo code only. Not financial, safety, or engineering advice. Use at your own risk. Verify results independently before any production or operational use.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

@@ -70,15 +70,17 @@ def calculate_expected_shortfall(
 
 def plot_var_comparison(var_results: dict, output_path: Path, plot: bool = False):
     """Plot comparison of different VaR methods"""
-    if plot:
-        fig, ax = plt.subplots(figsize=(10, 6))
+    if not plot:
+        return
 
-        methods = list(var_results.keys())
-        var_values = [var_results[m]["var_pct"] for m in methods]
+    fig, ax = plt.subplots(figsize=(10, 6))
 
-        ax.bar(methods, var_values, color="#4A90A4", alpha=0.7, edgecolor="none")
-        ax.set_ylabel("VaR (%)")
-        ax.set_xlabel("Method")
+    methods = list(var_results.keys())
+    var_values = [var_results[m]["var_pct"] for m in methods]
 
-        plt.savefig(output_path, dpi=100, bbox_inches="tight")
-        plt.close()
+    ax.bar(methods, var_values, color="#4A90A4", alpha=0.7, edgecolor="none")
+    ax.set_ylabel("VaR (%)")
+    ax.set_xlabel("Method")
+
+    plt.savefig(output_path, dpi=100, bbox_inches="tight")
+    plt.close()
