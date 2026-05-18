@@ -2,6 +2,14 @@
 
 This project demonstrates Value at Risk (VaR) and Expected Shortfall (ES) calculations for risk management.
 
+## Business context
+
+Every portfolio carries risk. You need a way to measure it, report it, and respond to it. Value at Risk (VaR) and Expected Shortfall (ES) quantify potential losses, help institutions set capital buffers, and guide decisions under uncertainty.
+
+Return is easy to measure. Risk is harder. Risk is not volatility alone. It is the chance of loss --- and the size of that loss --- over a holding period. A good risk measure answers this: *How bad can it get?*
+
+A bank, fund, or trader must know their downside exposure. They must assess it daily. That's where VaR and ES come in.
+
 ## Article
 
 Medium article: [Value at Risk (VaR) and Expected Shortfall in Quantitative Finance](https://medium.com/@kylejones_47003/value-at-risk-var-and-expected-shortfall-in-quantitative-finance-76fab1b35b35)
